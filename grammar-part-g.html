@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Grammar Practice · Part G</title>
+  <link rel="stylesheet" href="unit2-cde.css">
+</head>
+<body>
+<main>
+  <p class="eyebrow">Junior 3 · Grammar · Part G</p>
+  <h1>Choose the best answer</h1>
+  <p class="intro">Each round has 10 different questions chosen from the 20 in Part G. Tap A, B, C or D.</p>
+  <div class="instructions"><p lang="zh-Hant">每次隨機抽 10 題，不會重複。全部答完後按 Check Answers 一次批改；Try Again 重做這 10 題中的錯題，Restart 重新抽題。</p></div>
+  <div class="identity">
+    <div><label for="class-code">Class / 班別</label><input id="class-code" maxlength="24" autocomplete="off" placeholder="e.g. J3A"></div>
+    <div><label for="student-number">Student number / 學號</label><input id="student-number" maxlength="20" autocomplete="off" placeholder="e.g. 08"></div>
+    <p>Enter your class and student number before checking. Every check is recorded. 請勿輸入姓名。</p>
+  </div>
+  <div class="section-heading"><h2>10 questions</h2><span id="progress" role="status" aria-live="polite">0 / 10 answered</span></div>
+  <div id="cards" class="cards"></div>
+  <div class="actions"><button id="check" class="primary" type="button" disabled>Check Answers</button><button id="retry" type="button" hidden>Try Again</button><button id="restart" type="button">Restart</button><span id="remaining"></span></div>
+  <section id="result" class="result" tabindex="-1" aria-live="polite" hidden></section>
+  <p id="save-status" class="save-status" role="status" aria-live="polite">Connecting to score tracker…</p>
+  <button id="retry-save" type="button" hidden>Retry score submission</button>
+  <p class="privacy">Your class, student number, score, question numbers, correct question numbers and attempt time are sent to the teacher's private score page. Your selected letters are not stored. An internet connection is required.</p>
+</main>
+<script>
+window.GRAMMAR_G = {
+  exerciseId:'grammar-part-g', collection:'grammarPartGAttempts', total:10,
+  items:[
+    {number:1,sentence:'I {{}} my key in the living room two hours ago.',options:{A:'have lost',B:'lost',C:'lose',D:'had lost'},answer:'B'},
+    {number:2,sentence:'While the teacher was explaining the project, a bird {{}} into the classroom.',options:{A:'flies',B:'flew',C:'was flying',D:'has flown'},answer:'C'},
+    {number:3,sentence:'Mr. Smith {{}} English in Macao since he moved here in 2018.',options:{A:'taught',B:'teaches',C:'has taught',D:'is teaching'},answer:'C'},
+    {number:4,sentence:'When Paul visited Hong Kong last month, he was excited because he {{}} on a sea crossing bus before.',options:{A:'never rode',B:'had never ridden',C:'will never ride',D:'never rides'},answer:'B'},
+    {number:5,sentence:'After we {{}} our dinner, we went for a short walk along the beach.',options:{A:'have finished',B:'finished',C:'had finished',D:'finish'},answer:'C'},
+    {number:6,sentence:'The English classroom {{}} by the school janitors every evening after lessons.',options:{A:'is cleaned',B:'was cleaned',C:'has cleaned',D:'cleans'},answer:'A'},
+    {number:7,sentence:'The famous reading passage {{}} by our teacher during yesterday’s lesson.',options:{A:'wrote',B:'were written',C:'is written',D:'was written'},answer:'D'},
+    {number:8,sentence:'All mobile phones {{}} during the school examination.',options:{A:'must be turned off',B:'must turn off',C:'turned off',D:'must turned off'},answer:'A'},
+    {number:9,sentence:'The English presentation will take place {{}} Friday morning.',options:{A:'in',B:'on',C:'at',D:'for'},answer:'B'},
+    {number:10,sentence:'Susan can play {{}} piano very well.',options:{A:'a',B:'an',C:'the',D:'X (no article)'},answer:'C'},
+    {number:11,sentence:'I lost the book {{}} my mother gave me yesterday.',options:{A:'who',B:'whose',C:'where',D:'which'},answer:'D'},
+    {number:12,sentence:'Lucy said that she {{}} busy with her project.',options:{A:'is',B:'will be',C:'has been',D:'was'},answer:'D'},
+    {number:13,sentence:'David asked me where {{}}.',options:{A:'did I live',B:'do I live',C:'I lived',D:'I live'},answer:'C'},
+    {number:14,sentence:'She {{}} TV for an hour. It’s time to stop.',options:{A:'watches',B:'watched',C:'has been watching',D:'is watching'},answer:'C'},
+    {number:15,sentence:'A: {{}} money do you need for the museum ticket? B: $50.',options:{A:'How many',B:'How much',C:'How far',D:'How long'},answer:'B'},
+    {number:16,sentence:'My father gave up {{}} two years ago.',options:{A:'smoke',B:'to smoke',C:'smokeing',D:'smoking'},answer:'D'},
+    {number:17,sentence:'We planned {{}} a movie together this weekend.',options:{A:'watch',B:'to watch',C:'watched',D:'watching'},answer:'B'},
+    {number:18,sentence:'My English teacher gave me two {{}} before the exam.',options:{A:'advices',B:'piece of advices',C:'pieces of advice',D:'piece of advice'},answer:'C'},
+    {number:19,sentence:'Traveling by sea-crossing bus is {{}} than taking the ferry.',options:{A:'more cheap',B:'cheap',C:'cheaper',D:'cheapest'},answer:'C'},
+    {number:20,sentence:'I forgot to bring my English dictionary, so Mary kindly lent me {{}}.',options:{A:'hers',B:'her',C:'she',D:'herself'},answer:'A'}
+  ]
+};
+</script>
+<script src="grammar-part-g.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module" src="student-scores-grammar-part-g.js"></script>
+</body>
+</html>

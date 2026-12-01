@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Grammar Part G · Teacher Scores</title><link rel="stylesheet" href="teacher-unit2-cde.css"><style>@media(max-width:600px){.attempt-table td:nth-child(5)::before{content:'Questions drawn'}}</style></head>
+<body><main>
+  <div class="eyebrow">Teacher only · Grammar Part G</div>
+  <h1>Student attempts</h1>
+  <p class="intro">Every Check Answers submission is listed separately. Each round contains 10 questions randomly chosen from Part G.</p>
+  <section class="panel"><div class="bar"><button id="sign-in" class="primary" type="button">Sign in with Google</button><button id="sign-out" type="button" hidden>Sign out</button></div><p id="status" role="status" aria-live="polite">Connecting…</p><p id="uid-help" hidden>Your Firebase UID: <code id="teacher-uid"></code><br>Use this UID in firebase-config.js and firestore.rules, then publish the Firestore rules.</p></section>
+  <section id="results" class="panel" hidden>
+    <h2>Part G · 10 questions per round</h2>
+    <div class="filters"><div><label for="filter-class">Class</label><input id="filter-class" type="search" placeholder="All classes"></div><div><label for="filter-number">Student number</label><input id="filter-number" type="search" placeholder="All students"></div><button id="refresh" type="button">Refresh</button></div>
+    <p id="summary" class="summary"></p><div class="scroll"><table class="attempt-table"><thead><tr><th>Submitted</th><th>Class</th><th>Student number</th><th>Score</th><th>Questions drawn</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="footnote">每次交卷都保留。班別及學號由學生自行輸入，並非經過身分核實。</p>
+  </section>
+  <section id="accuracy" class="panel" hidden>
+    <h2>每題錯誤率 · 首次遇到該題</h2>
+    <p class="intro">每位學生對每題只計第一次作答；因每次隨機抽題，各題的作答人數可能不同。上方篩選也適用於此表。</p>
+    <p id="accuracy-summary" class="summary" role="status" aria-live="polite"></p>
+    <div class="scroll"><table class="accuracy-table"><thead><tr><th>題號</th><th>句子片段</th><th>正確答案</th><th>首次答錯／作答人數</th><th>錯誤率</th></tr></thead><tbody id="accuracy-rows"></tbody></table></div>
+    <p class="footnote">只保存抽到與答對的題號，不保存學生選過的答案。未曾抽到的題目顯示「—」。</p>
+  </section>
+</main>
+<script>
+window.GRAMMAR_G_TEACHER = {exerciseId:'grammar-part-g',collection:'grammarPartGAttempts',answers:[
+  {number:1,context:'I ___ my key… two hours ago',answer:'B. lost'},
+  {number:2,context:'While the teacher was explaining…, a bird ___ into the classroom',answer:'C. was flying'},
+  {number:3,context:'Mr. Smith ___ English… since… 2018',answer:'C. has taught'},
+  {number:4,context:'…he ___ on a sea crossing bus before',answer:'B. had never ridden'},
+  {number:5,context:'After we ___ our dinner…',answer:'C. had finished'},
+  {number:6,context:'The English classroom ___… every evening',answer:'A. is cleaned'},
+  {number:7,context:'The famous reading passage ___… yesterday',answer:'D. was written'},
+  {number:8,context:'All mobile phones ___ during… examination',answer:'A. must be turned off'},
+  {number:9,context:'…take place ___ Friday morning',answer:'B. on'},
+  {number:10,context:'Susan can play ___ piano',answer:'C. the'},
+  {number:11,context:'the book ___ my mother gave me',answer:'D. which'},
+  {number:12,context:'Lucy said that she ___ busy',answer:'D. was'},
+  {number:13,context:'David asked me where ___',answer:'C. I lived'},
+  {number:14,context:'She ___ TV for an hour',answer:'C. has been watching'},
+  {number:15,context:'___ money do you need',answer:'B. How much'},
+  {number:16,context:'My father gave up ___',answer:'D. smoking'},
+  {number:17,context:'We planned ___ a movie',answer:'B. to watch'},
+  {number:18,context:'gave me two ___',answer:'C. pieces of advice'},
+  {number:19,context:'…is ___ than taking the ferry',answer:'C. cheaper'},
+  {number:20,context:'Mary kindly lent me ___',answer:'A. hers'}
+]};
+</script>
+<script src="firebase-config.js"></script><script type="module" src="teacher-grammar-part-g.js"></script>
+</body></html>

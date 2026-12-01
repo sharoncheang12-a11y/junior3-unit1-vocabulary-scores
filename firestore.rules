@@ -24,6 +24,26 @@ service cloud.firestore {
           && data.correctQuestions.hasOnly(allowedQuestionNumbers)));
     }
 
+    function validGrammarPartGAttempt() {
+      let data = request.resource.data;
+      let fields = ['exerciseId', 'classCode', 'studentNumber', 'score', 'total',
+        'attemptedQuestions', 'correctQuestions', 'studentUid', 'createdAt'];
+      let numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
+      return data.keys().hasAll(fields) && data.keys().hasOnly(fields)
+        && data.exerciseId == 'grammar-part-g'
+        && data.classCode is string && data.classCode.size() > 0 && data.classCode.size() <= 24
+        && data.studentNumber is string && data.studentNumber.size() > 0 && data.studentNumber.size() <= 20
+        && data.score is int && data.score >= 0 && data.score <= 10
+        && data.total == 10 && data.studentUid == request.auth.uid
+        && data.createdAt is timestamp
+        && data.attemptedQuestions is list && data.attemptedQuestions.size() == 10
+        && data.attemptedQuestions.toSet().size() == 10
+        && data.attemptedQuestions.hasOnly(numbers)
+        && data.correctQuestions is list && data.correctQuestions.size() == data.score
+        && data.correctQuestions.toSet().size() == data.correctQuestions.size()
+        && data.correctQuestions.hasOnly(data.attemptedQuestions);
+    }
+
     match /unit1Attempts/{attemptId} {
       allow get, list: if teacher();
       allow create: if request.auth != null && validAttempt('unit1-part-b-11-24', 14, []);
@@ -136,6 +156,15 @@ service cloud.firestore {
       allow get, list: if teacher();
       allow create: if request.auth != null && validAttempt('unit2-exe', 14,
         [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
+      allow update: if request.auth != null
+        && request.auth.uid == resource.data.studentUid
+        && request.resource.data == resource.data;
+      allow delete: if false;
+    }
+
+    match /grammarPartGAttempts/{attemptId} {
+      allow get, list: if teacher();
+      allow create: if request.auth != null && validGrammarPartGAttempt();
       allow update: if request.auth != null
         && request.auth.uid == resource.data.studentUid
         && request.resource.data == resource.data;
